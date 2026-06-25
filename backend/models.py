@@ -1,48 +1,114 @@
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String, Float, DateTime
-from sqlalchemy.orm import relationship
-import datetime
+"""
+SignalBridge AI — Pydantic Models
+Request/Response schemas for all API endpoints.
+"""
 
-from .database import Base
+from pydantic import BaseModel, Field
+from typing import Optional, List
+from datetime import datetime
 
-class User(Base):
-    __tablename__ = "users"
 
-    id = Column(Integer, primary_key=True, index=True)
-    email = Column(String, unique=True, index=True)
-    is_active = Column(Boolean, default=True)
+# ── Translation ──────────────────────────────────────────
 
-class TranslationLog(Base):
-    __tablename__ = "translation_logs"
+class PredictSignRequest(BaseModel):
+    gesture: str = Field(..., description="Detected gesture name")
+    confidence: float = Field(0.0, ge=0.0, le=1.0, description="Detection confidence score")
+    landmarks: Optional[list] = Field(None, description="Hand landmark data")
 
-    id = Column(Integer, primary_key=True, index=True)
-    timestamp = Column(DateTime, default=datetime.datetime.utcnow)
-    input_type = Column(String) # 'sign' or 'speech'
-    input_data = Column(String) 
-    output_text = Column(String)
-    confidence_score = Column(Float)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
 
-class EmergencyEvent(Base):
-    __tablename__ = "emergency_events"
+class PredictSignResponse(BaseModel):
+    id: int
+    gesture: str
+    text: str
+    confidence: float
+    timestamp: str
 
-    id = Column(Integer, primary_key=True, index=True)
-    timestamp = Column(DateTime, default=datetime.datetime.utcnow)
-    phrase = Column(String)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
 
-class Setting(Base):
-    __tablename__ = "settings"
+class SpeechToTextRequest(BaseModel):
+    text: str = Field(..., description="Transcribed speech text")
+    confidence: float = Field(0.0, ge=0.0, le=1.0)
 
-    id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
-    language = Column(String, default="en-US")
-    text_size = Column(String, default="large")
-    speech_enabled = Column(Boolean, default=True)
 
-class Session(Base):
-    __tablename__ = "sessions"
+class SpeechToTextResponse(BaseModel):
+    id: int
+    text: str
+    confidence: float
+    timestamp: str
 
-    id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
-    start_time = Column(DateTime, default=datetime.datetime.utcnow)
-    end_time = Column(DateTime, nullable=True)
+
+# ── Emergency ────────────────────────────────────────────
+
+class EmergencyRequest(BaseModel):
+    phrase: str = Field(..., description="Emergency phrase")
+    severity: str = Field("high", description="Severity level: low, medium, high, critical")
+
+
+class EmergencyResponse(BaseModel):
+    id: int
+    phrase: str
+    severity: str
+    timestamp: str
+    message: str
+
+
+class EmergencyEvent(BaseModel):
+    id: int
+    phrase: str
+    severity: str
+    resolved: int
+    timestamp: str
+
+
+# ── History ──────────────────────────────────────────────
+
+class TranslationLog(BaseModel):
+    id: int
+    input_type: str
+    input_text: str
+    output_text: str
+    confidence: float
+    timestamp: str
+
+
+class HistoryResponse(BaseModel):
+    items: List[TranslationLog]
+    total: int
+    limit: int
+    offset: int
+
+
+# ── Dashboard ────────────────────────────────────────────
+
+class StatsResponse(BaseModel):
+    total_translations: int
+    total_emergencies: int
+    avg_confidence: float
+    total_sessions: int
+    breakdown: dict
+    recent: list
+
+
+# ── Settings ─────────────────────────────────────────────
+
+class SettingsUpdate(BaseModel):
+    language: Optional[str] = None
+    font_size: Optional[int] = Field(None, ge=12, le=48)
+    speech_rate: Optional[float] = Field(None, ge=0.5, le=3.0)
+    high_contrast: Optional[int] = Field(None, ge=0, le=1)
+    auto_speak: Optional[int] = Field(None, ge=0, le=1)
+
+
+class SettingsResponse(BaseModel):
+    language: str
+    font_size: int
+    speech_rate: float
+    high_contrast: int
+    auto_speak: int
+
+
+# ── Health ───────────────────────────────────────────────
+
+class HealthResponse(BaseModel):
+    status: str
+    version: str
+    database: str

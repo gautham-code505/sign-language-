@@ -1,13 +1,44 @@
-from fastapi import FastAPI, Depends, HTTPException
+
+# pyrefly: ignore [missing-import]
+from fastapi import FastAPI
+# pyrefly: ignore [missing-import]
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy.orm import Session
-from typing import List
+# pyrefly: ignore [missing-import]
+from fastapi.staticfiles import StaticFiles
+# pyrefly: ignore [missing-import]
+from fastapi.responses import FileResponse
+from contextlib import asynccontextmanager
+import os
 
-from . import models, schemas, database, ai_service
+import sys, pathlib
+# Ensure the project root is on sys.path so "backend" is importable
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-models.Base.metadata.create_all(bind=database.engine)
+from backend.database import init_db
+from backend.routers import health, predictions, speech, emergency, history
 
-app = FastAPI(title="SignalBridge AI API")
+
+# ── Lifespan ─────────────────────────────────────────────
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Initialize database on startup."""
+    await init_db()
+    print("[OK] SignalBridge AI is ready!")
+    yield
+    print("[INFO] SignalBridge AI shutting down.")
+
+
+# ── App ──────────────────────────────────────────────────
+
+app = FastAPI(
+    title="SignalBridge AI",
+    description="AI-powered accessibility platform for deaf and hard-of-hearing communication",
+    version="1.0.0",
+    lifespan=lifespan
+)
+
+# ── CORS ─────────────────────────────────────────────────
 
 app.add_middleware(
     CORSMiddleware,
@@ -17,55 +48,35 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/health")
-def health_check():
-    return {"status": "ok"}
+# ── API Routers ──────────────────────────────────────────
 
-@app.post("/predict-sign", response_model=schemas.PredictSignResponse)
-def predict_sign(request: schemas.PredictSignRequest, db: Session = Depends(database.get_db)):
-    result = ai_service.predict_sign_from_image(request.image)
-    
-    # Log the translation
-    log = models.TranslationLog(
-        input_type="sign",
-        input_data="[base64 image hidden]",
-        output_text=result["text"],
-        confidence_score=result["confidence"]
-    )
-    db.add(log)
-    db.commit()
-    
-    return result
+app.include_router(health.router, prefix="/api")
+app.include_router(predictions.router, prefix="/api")
+app.include_router(speech.router, prefix="/api")
+app.include_router(emergency.router, prefix="/api")
+app.include_router(history.router, prefix="/api")
 
-@app.post("/speech-to-text", response_model=schemas.SpeechToTextResponse)
-def process_speech(request: schemas.SpeechToTextRequest, db: Session = Depends(database.get_db)):
-    text = ai_service.process_speech(request.audio)
-    
-    log = models.TranslationLog(
-        input_type="speech",
-        input_data="[audio data hidden]",
-        output_text=text,
-        confidence_score=1.0
-    )
-    db.add(log)
-    db.commit()
-    
-    return {"text": text}
+# ── Static Files ─────────────────────────────────────────
 
-@app.post("/emergency", response_model=schemas.EmergencyEvent)
-def trigger_emergency(request: schemas.EmergencyEventCreate, db: Session = Depends(database.get_db)):
-    event = models.EmergencyEvent(phrase=request.phrase)
-    db.add(event)
-    db.commit()
-    db.refresh(event)
-    return event
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend")
 
-@app.get("/history", response_model=List[schemas.TranslationLog])
-def get_history(limit: int = 50, db: Session = Depends(database.get_db)):
-    logs = db.query(models.TranslationLog).order_by(models.TranslationLog.timestamp.desc()).limit(limit).all()
-    return logs
-    
-@app.get("/emergencies", response_model=List[schemas.EmergencyEvent])
-def get_emergencies(limit: int = 50, db: Session = Depends(database.get_db)):
-    events = db.query(models.EmergencyEvent).order_by(models.EmergencyEvent.timestamp.desc()).limit(limit).all()
-    return events
+# Mount static directories
+app.mount("/css", StaticFiles(directory=os.path.join(FRONTEND_DIR, "css")), name="css")
+app.mount("/js", StaticFiles(directory=os.path.join(FRONTEND_DIR, "js")), name="js")
+app.mount("/assets", StaticFiles(directory=os.path.join(FRONTEND_DIR, "assets")), name="assets")
+
+
+# ── SPA Fallback ─────────────────────────────────────────
+
+@app.get("/{full_path:path}")
+async def serve_spa(full_path: str):
+    """Serve the SPA index.html for all non-API routes."""
+    index_path = os.path.join(FRONTEND_DIR, "index.html")
+    return FileResponse(index_path)
+
+
+# ── Run ──────────────────────────────────────────────────
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("backend.main:app", host="0.0.0.0", port=8000, reload=True)

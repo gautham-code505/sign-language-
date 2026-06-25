@@ -1,1 +1,1 @@
-# Init file
+# Backend package
