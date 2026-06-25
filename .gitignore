@@ -44,5 +44,9 @@ Thumbs.db
 .env
 .env.*
 
-# Python virtual env
+# Database
+signalbridge.db
+
+# Nested project / virtual envs
+new/
 new/.venv/
