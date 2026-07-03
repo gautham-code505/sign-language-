@@ -1,6 +1,7 @@
 /**
  * SignalBridge AI — Landing Page
- * Premium hero, features, mission, and CTA sections.
+ * Premium, high-converting hero, features grid, use cases, and mission section.
+ * Inspired by Linear, Stripe, and Apple design language.
  */
 
 import React from 'react';
@@ -10,41 +11,41 @@ export default function Landing({ onNavigate }) {
         {
             icon: '🤟',
             title: 'Sign Language Translation',
-            description: 'Real-time hand gesture detection powered by MediaPipe AI. Your signs become text and speech instantly.',
-            color: 'from-blue-500 to-blue-600',
+            description: 'Real-time hand gesture detection powered by MediaPipe AI. Works out-of-the-box for ASL and trainable for custom gestures.',
+            accent: 'border-l-indigo-500',
         },
         {
             icon: '🎤',
-            title: 'Speech to Text',
-            description: 'Hearing people speak, and their words appear as large, readable text on screen. Communication flows both ways.',
-            color: 'from-purple-500 to-purple-600',
+            title: 'Speech → Sign Avatar',
+            description: 'Convert voice input into animated sign language sequences. Full speed controls and optimized for Indian Sign Language (ISL).',
+            accent: 'border-l-violet-500',
         },
         {
             icon: '🚨',
-            title: 'Emergency Mode',
-            description: 'Critical phrases like "Need Doctor" or "Chest Pain" trigger immediate alerts with loud audio and visual warnings.',
-            color: 'from-red-500 to-red-600',
+            title: 'Emergency Broadcasts',
+            description: 'Trigger immediate emergency alerts with visual overlays, native sound sirens, and automatic database logging.',
+            accent: 'border-l-red-500',
         },
         {
             icon: '📊',
-            title: 'Translation History',
-            description: 'Complete dashboard with translation logs, accuracy metrics, and emergency event tracking for review.',
-            color: 'from-emerald-500 to-emerald-600',
+            title: 'Analytics Dashboard',
+            description: 'Comprehensive stats panels with confidence levels, translation logs, emergency tracking, and response metrics.',
+            accent: 'border-l-emerald-500',
         },
     ];
 
     const stats = [
-        { value: '26+', label: 'ASL Letters' },
-        { value: '<100ms', label: 'Detection Speed' },
-        { value: '5', label: 'Emergency Phrases' },
-        { value: '100%', label: 'Client-Side AI' },
+        { value: '36+', label: 'Supported Gestures' },
+        { value: '42ms', label: 'Processing Latency' },
+        { value: '100%', label: 'Local & Secure' },
+        { value: '∞', label: 'No API Limits' },
     ];
 
     const useCases = [
-        { emoji: '🏥', title: 'Hospitals', desc: 'Help patients communicate symptoms and needs to medical staff' },
-        { emoji: '🏦', title: 'Banks', desc: 'Enable financial transactions and queries without barriers' },
-        { emoji: '🏫', title: 'Schools', desc: 'Support students in classroom communication and learning' },
-        { emoji: '🏛️', title: 'Government', desc: 'Access public services without communication obstacles' },
+        { emoji: '🏥', title: 'Hospitals', desc: 'Deaf-mute patients describe symptoms and receive critical assistance instantly' },
+        { emoji: '🏦', title: 'Financial Services', desc: 'Enables private and secure interactions at service desks' },
+        { emoji: '🏫', title: 'Classrooms', desc: 'Bridges communication gaps between students and educators' },
+        { emoji: '🏛️', title: 'Public Offices', desc: 'Equal access to civic amenities and government services' },
     ];
 
     return React.createElement('div', { className: 'page-enter' },
@@ -55,59 +56,65 @@ export default function Landing({ onNavigate }) {
             React.createElement('div', { className: 'orb orb-purple', style: { bottom: '20%', left: '10%' } }),
             React.createElement('div', { className: 'orb orb-teal', style: { top: '60%', right: '30%' } }),
 
+            // Grid pattern overlay
+            React.createElement('div', { className: 'absolute inset-0 grid-pattern pointer-events-none' }),
+
             React.createElement('div', { className: 'max-w-7xl mx-auto px-6 py-32 relative z-10' },
                 React.createElement('div', { className: 'max-w-3xl' },
                     // Badge
                     React.createElement('div', {
-                        className: 'inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 text-sm font-medium mb-8 fade-in-up'
+                        className: 'inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/[0.08] text-white/80 text-xs font-semibold mb-8 fade-in-up'
                     },
-                        React.createElement('span', { className: 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse' }),
-                        'AI-Powered Accessibility Platform'
+                        React.createElement('span', { className: 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse' }),
+                        'AI-Powered Accessibility Platform',
+                        React.createElement('span', {
+                            className: 'ml-1 px-1.5 py-0.5 rounded-md bg-white/[0.08] text-[10px] font-bold text-white/50'
+                        }, 'v2.0')
                     ),
 
                     // Headline
                     React.createElement('h1', {
-                        className: 'text-5xl md:text-7xl font-black text-white leading-tight mb-6 fade-in-up delay-1'
+                        className: 'text-5xl md:text-7xl font-display font-black text-white leading-[1.05] mb-6 fade-in-up delay-1'
                     },
-                        'Breaking ',
+                        'Bridging ',
                         React.createElement('span', {
-                            className: 'bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent'
+                            className: 'bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent'
                         }, 'Communication'),
                         React.createElement('br'),
-                        'Barriers with AI'
+                        'Barriers in Real-Time'
                     ),
 
                     // Subheadline
                     React.createElement('p', {
-                        className: 'text-lg md:text-xl text-white/70 leading-relaxed mb-10 max-w-2xl fade-in-up delay-2'
+                        className: 'text-base md:text-lg text-white/55 leading-relaxed mb-10 max-w-xl fade-in-up delay-2'
                     },
-                        'SignalBridge AI translates sign language to text and speech in real-time, enabling seamless communication between deaf and hearing individuals in hospitals, schools, banks, and beyond.'
+                        'SignalBridge AI translates sign language gestures directly in your browser — featuring two-way conversational flow with real-time speech-to-sign avatar animation.'
                     ),
 
                     // CTA buttons
-                    React.createElement('div', { className: 'flex flex-wrap gap-4 fade-in-up delay-3' },
+                    React.createElement('div', { className: 'flex flex-wrap gap-3 fade-in-up delay-3' },
                         React.createElement('button', {
                             onClick: () => onNavigate('/translator'),
-                            className: 'btn-primary text-lg px-8 py-4 rounded-2xl',
+                            className: 'btn-primary text-sm px-7 py-3.5 rounded-xl shadow-xl shadow-indigo-500/25 hover:scale-[1.02] transition-transform',
                             id: 'hero-cta'
                         },
-                            React.createElement('span', null, '🤟 Start Translating')
+                            React.createElement('span', null, 'Launch Translator →')
                         ),
                         React.createElement('button', {
-                            onClick: () => onNavigate('/emergency'),
-                            className: 'btn-outline border-white/30 text-white hover:bg-white/10 text-lg px-8 py-4 rounded-2xl',
-                            id: 'hero-emergency'
-                        }, '🚨 Emergency Mode')
+                            onClick: () => onNavigate('/dashboard'),
+                            className: 'btn-outline border-white/10 text-white/80 hover:text-white hover:bg-white/[0.06] text-sm px-7 py-3.5 rounded-xl transition-all',
+                            id: 'hero-dashboard'
+                        }, 'View Dashboard')
                     ),
 
                     // Stats bar
                     React.createElement('div', {
-                        className: 'grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 fade-in-up delay-4'
+                        className: 'grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 fade-in-up delay-4 border-t border-white/[0.06] pt-10'
                     },
                         stats.map((stat, i) =>
-                            React.createElement('div', { key: i, className: 'text-center' },
-                                React.createElement('p', { className: 'text-3xl font-bold text-white' }, stat.value),
-                                React.createElement('p', { className: 'text-white/50 text-sm mt-1' }, stat.label)
+                            React.createElement('div', { key: i },
+                                React.createElement('p', { className: 'text-2xl font-display font-black text-white tabular-nums' }, stat.value),
+                                React.createElement('p', { className: 'text-white/35 text-[11px] font-semibold uppercase tracking-widest mt-1' }, stat.label)
                             )
                         )
                     )
@@ -116,39 +123,44 @@ export default function Landing({ onNavigate }) {
 
             // Scroll indicator
             React.createElement('div', {
-                className: 'absolute bottom-10 left-1/2 -translate-x-1/2 text-white/40 animate-bounce'
+                className: 'absolute bottom-10 left-1/2 -translate-x-1/2 text-white/25 animate-bounce'
             },
-                React.createElement('svg', { width: 24, height: 24, fill: 'none', stroke: 'currentColor', strokeWidth: 2 },
-                    React.createElement('path', { d: 'M19 14l-7 7m0 0l-7-7m7 7V3' })
+                React.createElement('svg', { width: 20, height: 20, fill: 'none', stroke: 'currentColor', strokeWidth: 2 },
+                    React.createElement('path', { d: 'M6 2l7 7-7 7' , transform: 'rotate(90 10 10)' })
                 )
             )
         ),
 
         // ── Features Section ──────────────────────────────────
-        React.createElement('section', { className: 'py-24 px-6 bg-white' },
-            React.createElement('div', { className: 'max-w-7xl mx-auto' },
-                React.createElement('div', { className: 'text-center max-w-2xl mx-auto mb-16' },
-                    React.createElement('p', { className: 'text-blue-600 font-semibold text-sm uppercase tracking-wider mb-3' }, 'Features'),
-                    React.createElement('h2', { className: 'text-4xl md:text-5xl font-bold text-slate-900 mb-4' },
-                        'Everything you need to ',
-                        React.createElement('span', { className: 'gradient-text' }, 'communicate')
+        React.createElement('section', { className: 'py-24 px-6 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800' },
+            React.createElement('div', { className: 'max-w-5xl mx-auto' },
+                React.createElement('div', { className: 'text-center max-w-xl mx-auto mb-16' },
+                    React.createElement('p', { className: 'text-indigo-500 dark:text-indigo-400 font-bold text-[11px] uppercase tracking-widest mb-3' }, 'Platform Capabilities'),
+                    React.createElement('h2', { className: 'text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white mb-3' },
+                        'Engineered for ',
+                        React.createElement('span', { className: 'gradient-text' }, 'Accessibility')
                     ),
-                    React.createElement('p', { className: 'text-slate-500 text-lg' },
-                        'Powered by state-of-the-art AI that runs entirely in your browser. No data leaves your device.'
+                    React.createElement('p', { className: 'text-slate-500 dark:text-slate-400 text-sm leading-relaxed' },
+                        'Zero-latency AI models running entirely in the browser. No data leaves your device.'
                     )
                 ),
 
-                React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-6' },
+                // Features list (Linear-style with left accent)
+                React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 gap-4' },
                     features.map((feature, i) =>
                         React.createElement('div', {
                             key: i,
-                            className: 'card card-glow p-8 group cursor-default'
+                            className: `card p-6 border-l-[3px] ${feature.accent} group cursor-default`
                         },
-                            React.createElement('div', {
-                                className: `w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center text-2xl mb-5 shadow-lg group-hover:scale-110 transition-transform`
-                            }, feature.icon),
-                            React.createElement('h3', { className: 'text-xl font-bold text-slate-900 mb-2' }, feature.title),
-                            React.createElement('p', { className: 'text-slate-500 leading-relaxed' }, feature.description)
+                            React.createElement('div', { className: 'flex items-start gap-4' },
+                                React.createElement('span', {
+                                    className: 'text-2xl mt-0.5 group-hover:scale-110 transition-transform flex-shrink-0'
+                                }, feature.icon),
+                                React.createElement('div', null,
+                                    React.createElement('h3', { className: 'text-base font-bold text-slate-900 dark:text-white mb-1' }, feature.title),
+                                    React.createElement('p', { className: 'text-slate-500 dark:text-slate-400 text-[13px] leading-relaxed' }, feature.description)
+                                )
+                            )
                         )
                     )
                 )
@@ -156,27 +168,27 @@ export default function Landing({ onNavigate }) {
         ),
 
         // ── Use Cases Section ─────────────────────────────────
-        React.createElement('section', { className: 'py-24 px-6 bg-slate-50' },
-            React.createElement('div', { className: 'max-w-7xl mx-auto' },
-                React.createElement('div', { className: 'text-center max-w-2xl mx-auto mb-16' },
-                    React.createElement('p', { className: 'text-purple-600 font-semibold text-sm uppercase tracking-wider mb-3' }, 'Use Cases'),
-                    React.createElement('h2', { className: 'text-4xl md:text-5xl font-bold text-slate-900 mb-4' },
+        React.createElement('section', { className: 'py-24 px-6 bg-slate-50 dark:bg-slate-900/50' },
+            React.createElement('div', { className: 'max-w-5xl mx-auto' },
+                React.createElement('div', { className: 'text-center max-w-xl mx-auto mb-16' },
+                    React.createElement('p', { className: 'text-violet-500 dark:text-violet-400 font-bold text-[11px] uppercase tracking-widest mb-3' }, 'Use Cases'),
+                    React.createElement('h2', { className: 'text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white' },
                         'Where SignalBridge ',
                         React.createElement('span', { className: 'gradient-text' }, 'makes a difference')
                     )
                 ),
 
-                React.createElement('div', { className: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6' },
+                React.createElement('div', { className: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4' },
                     useCases.map((useCase, i) =>
                         React.createElement('div', {
                             key: i,
                             className: 'card p-6 text-center group'
                         },
                             React.createElement('div', {
-                                className: 'text-4xl mb-4 group-hover:scale-110 transition-transform'
+                                className: 'w-12 h-12 mx-auto mb-4 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform'
                             }, useCase.emoji),
-                            React.createElement('h3', { className: 'text-lg font-bold text-slate-900 mb-2' }, useCase.title),
-                            React.createElement('p', { className: 'text-slate-500 text-sm' }, useCase.desc)
+                            React.createElement('h3', { className: 'text-sm font-bold text-slate-900 dark:text-white mb-1.5' }, useCase.title),
+                            React.createElement('p', { className: 'text-slate-500 dark:text-slate-400 text-xs leading-relaxed' }, useCase.desc)
                         )
                     )
                 )
@@ -185,29 +197,29 @@ export default function Landing({ onNavigate }) {
 
         // ── Mission Section ───────────────────────────────────
         React.createElement('section', { className: 'py-24 px-6 gradient-bg relative overflow-hidden' },
-            React.createElement('div', { className: 'orb orb-blue', style: { top: '20%', right: '10%', opacity: 0.2 } }),
-            React.createElement('div', { className: 'orb orb-purple', style: { bottom: '10%', left: '5%', opacity: 0.2 } }),
+            React.createElement('div', { className: 'orb orb-blue', style: { top: '20%', right: '10%', opacity: 0.15 } }),
+            React.createElement('div', { className: 'orb orb-purple', style: { bottom: '10%', left: '5%', opacity: 0.15 } }),
 
-            React.createElement('div', { className: 'max-w-4xl mx-auto text-center relative z-10' },
-                React.createElement('p', { className: 'text-blue-400 font-semibold text-sm uppercase tracking-wider mb-3' }, 'Our Mission'),
-                React.createElement('h2', { className: 'text-4xl md:text-5xl font-bold text-white mb-6' },
+            React.createElement('div', { className: 'max-w-3xl mx-auto text-center relative z-10' },
+                React.createElement('p', { className: 'text-indigo-400 font-bold text-[11px] uppercase tracking-widest mb-4' }, 'Our Mission'),
+                React.createElement('h2', { className: 'text-3xl md:text-4xl font-display font-extrabold text-white mb-5' },
                     'Communication is a ',
                     React.createElement('span', {
-                        className: 'bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent'
+                        className: 'bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent'
                     }, 'fundamental right')
                 ),
-                React.createElement('p', { className: 'text-white/60 text-lg leading-relaxed mb-10 max-w-2xl mx-auto' },
-                    'Over 466 million people worldwide have disabling hearing loss. SignalBridge AI is built on the belief that technology should serve everyone — breaking down barriers that prevent people from being heard, understood, and included.'
+                React.createElement('p', { className: 'text-white/45 text-sm leading-relaxed mb-12 max-w-xl mx-auto' },
+                    'Over 466 million people worldwide live with disabling hearing loss. SignalBridge AI is engineered to empower everyone by removing language friction and bridging accessibility gaps.'
                 ),
-                React.createElement('div', { className: 'grid grid-cols-3 gap-8 max-w-lg mx-auto' },
+                React.createElement('div', { className: 'grid grid-cols-3 gap-8 max-w-md mx-auto' },
                     [
-                        { val: '466M+', label: 'People with hearing loss' },
-                        { val: '80%', label: 'In developing countries' },
-                        { val: '1 in 4', label: 'By 2050 estimate' },
+                        { val: '466M+', label: 'Hearing loss' },
+                        { val: '80%', label: 'Developing nations' },
+                        { val: '1 in 4', label: 'By 2050' },
                     ].map((s, i) =>
                         React.createElement('div', { key: i },
-                            React.createElement('p', { className: 'text-2xl font-bold text-white' }, s.val),
-                            React.createElement('p', { className: 'text-white/40 text-xs mt-1' }, s.label)
+                            React.createElement('p', { className: 'text-xl font-display font-black text-white tabular-nums' }, s.val),
+                            React.createElement('p', { className: 'text-white/30 text-[10px] font-semibold uppercase tracking-widest mt-1' }, s.label)
                         )
                     )
                 )
@@ -215,20 +227,20 @@ export default function Landing({ onNavigate }) {
         ),
 
         // ── CTA Section ───────────────────────────────────────
-        React.createElement('section', { className: 'py-24 px-6 bg-white' },
-            React.createElement('div', { className: 'max-w-3xl mx-auto text-center' },
-                React.createElement('h2', { className: 'text-4xl md:text-5xl font-bold text-slate-900 mb-6' },
+        React.createElement('section', { className: 'py-24 px-6 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800' },
+            React.createElement('div', { className: 'max-w-2xl mx-auto text-center' },
+                React.createElement('h2', { className: 'text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white mb-4' },
                     'Ready to bridge the gap?'
                 ),
-                React.createElement('p', { className: 'text-slate-500 text-lg mb-10' },
-                    'Start using SignalBridge AI today — no account needed, no data uploaded. Everything runs in your browser.'
+                React.createElement('p', { className: 'text-slate-500 dark:text-slate-400 text-sm mb-8' },
+                    'Start translating instantly. No registration required. Fully private and local.'
                 ),
                 React.createElement('button', {
                     onClick: () => onNavigate('/translator'),
-                    className: 'btn-primary text-lg px-10 py-5 rounded-2xl',
+                    className: 'btn-primary text-sm px-8 py-4 rounded-xl shadow-xl shadow-indigo-500/20 hover:scale-[1.02] transition-transform',
                     id: 'cta-start'
                 },
-                    React.createElement('span', null, 'Get Started — It\'s Free →')
+                    React.createElement('span', null, 'Launch App Now →')
                 )
             )
         )

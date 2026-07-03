@@ -1,0 +1,25 @@
+{
+  "name": "new",
+  "version": "1.0.0",
+  "description": "> AI-powered accessibility platform that helps deaf and hard-of-hearing individuals communicate with hearing people through real-time sign language translation.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gautham-code505/sign-language-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/gautham-code505/sign-language-/issues"
+  },
+  "homepage": "https://github.com/gautham-code505/sign-language-#readme",
+  "dependencies": {
+    "jsdom": "^29.1.1",
+    "playwright": "^1.61.1"
+  }
+}

@@ -92,6 +92,8 @@ class StatsResponse(BaseModel):
 
 class SettingsUpdate(BaseModel):
     language: Optional[str] = None
+    speech_language: Optional[str] = None
+    avatar_style: Optional[str] = None
     font_size: Optional[int] = Field(None, ge=12, le=48)
     speech_rate: Optional[float] = Field(None, ge=0.5, le=3.0)
     high_contrast: Optional[int] = Field(None, ge=0, le=1)
@@ -100,10 +102,25 @@ class SettingsUpdate(BaseModel):
 
 class SettingsResponse(BaseModel):
     language: str
+    speech_language: str
+    avatar_style: str
     font_size: int
     speech_rate: float
     high_contrast: int
     auto_speak: int
+
+# ── Studio ───────────────────────────────────────────────
+
+class SaveDatasetRequest(BaseModel):
+    name: str
+    data: str
+
+class DatasetResponse(BaseModel):
+    name: str
+    created_at: str
+
+class DatasetDataResponse(BaseModel):
+    data: str
 
 
 # ── Health ───────────────────────────────────────────────

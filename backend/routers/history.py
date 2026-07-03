@@ -57,15 +57,17 @@ async def read_settings():
     settings = await get_settings()
     if settings:
         return SettingsResponse(
-            language=settings["language"],
-            font_size=settings["font_size"],
-            speech_rate=settings["speech_rate"],
-            high_contrast=settings["high_contrast"],
-            auto_speak=settings["auto_speak"]
+            language=settings.get("language", "en"),
+            speech_language=settings.get("speech_language", "en-US"),
+            avatar_style=settings.get("avatar_style", "realistic"),
+            font_size=settings.get("font_size", 18),
+            speech_rate=settings.get("speech_rate", 1.0),
+            high_contrast=settings.get("high_contrast", 0),
+            auto_speak=settings.get("auto_speak", 1)
         )
     return SettingsResponse(
-        language="en", font_size=18, speech_rate=1.0,
-        high_contrast=0, auto_speak=1
+        language="en", speech_language="en-US", avatar_style="realistic", 
+        font_size=18, speech_rate=1.0, high_contrast=0, auto_speak=1
     )
 
 

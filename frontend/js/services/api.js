@@ -82,3 +82,27 @@ export async function updateSettings(settings) {
 export async function checkHealth() {
     return request('/health');
 }
+
+// ── Gesture Studio ──────────────────────────────────────
+
+export async function getDatasets() {
+    return request('/studio/datasets');
+}
+
+export async function saveDataset(datasetName, samples) {
+    return request('/studio/datasets', {
+        method: 'POST',
+        body: JSON.stringify({ name: datasetName, samples }),
+    });
+}
+
+export async function getModels() {
+    return request('/studio/models');
+}
+
+export async function saveModel(modelData) {
+    return request('/studio/models', {
+        method: 'POST',
+        body: JSON.stringify(modelData),
+    });
+}

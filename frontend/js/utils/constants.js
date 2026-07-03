@@ -22,21 +22,20 @@ export const SUPPORTED_GESTURES = [
 
 export const LANGUAGES = [
     { code: 'en', name: 'English' },
-    { code: 'es', name: 'Spanish' },
-    { code: 'fr', name: 'French' },
-    { code: 'de', name: 'German' },
+    { code: 'ta', name: 'Tamil' },
     { code: 'hi', name: 'Hindi' },
-    { code: 'ja', name: 'Japanese' },
-    { code: 'zh', name: 'Chinese' },
-    { code: 'ar', name: 'Arabic' },
 ];
 
 export const NAV_LINKS = [
     { path: '/', label: 'Home' },
-    { path: '/translator', label: 'Translator' },
+    { path: '/translator', label: 'AI Assistant' },
+    { path: '/hospital', label: 'Hospital' },
+    { path: '/education', label: 'Education' },
+    { path: '/public', label: 'Public Services' },
+    { path: '/studio', label: 'Gesture Studio' },
     { path: '/emergency', label: 'Emergency' },
     { path: '/dashboard', label: 'Dashboard' },
-    { path: '/settings', label: 'Settings' },
+    { path: '/settings', label: 'Settings' }
 ];
 
 // MediaPipe hand landmark indices

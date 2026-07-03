@@ -74,6 +74,8 @@ async def init_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER DEFAULT 1 UNIQUE,
             language TEXT DEFAULT 'en',
+            speech_language TEXT DEFAULT 'en-US',
+            avatar_style TEXT DEFAULT 'realistic',
             font_size INTEGER DEFAULT 18,
             speech_rate REAL DEFAULT 1.0,
             high_contrast INTEGER DEFAULT 0,
@@ -88,6 +90,26 @@ async def init_db():
             started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             ended_at TIMESTAMP,
             total_translations INTEGER DEFAULT 0,
+            FOREIGN KEY (user_id) REFERENCES users(id)
+        );
+
+        CREATE TABLE IF NOT EXISTS gesture_datasets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER DEFAULT 1,
+            name TEXT NOT NULL UNIQUE,
+            data TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users(id)
+        );
+
+        CREATE TABLE IF NOT EXISTS custom_models (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER DEFAULT 1,
+            name TEXT NOT NULL UNIQUE,
+            model_topology TEXT NOT NULL,
+            weight_specs TEXT NOT NULL,
+            weight_data BLOB NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (user_id) REFERENCES users(id)
         );
 
@@ -228,7 +250,15 @@ async def get_settings(user_id: int = 1):
 async def update_settings(user_id: int = 1, **kwargs):
     """Update user settings."""
     db = await get_db()
-    allowed = {"language", "font_size", "speech_rate", "high_contrast", "auto_speak"}
+    
+    # First ensure we have all required columns by altering table if needed
+    try:
+        await db.execute("ALTER TABLE settings ADD COLUMN speech_language TEXT DEFAULT 'en-US'")
+        await db.execute("ALTER TABLE settings ADD COLUMN avatar_style TEXT DEFAULT 'realistic'")
+    except Exception:
+        pass # Columns probably already exist
+        
+    allowed = {"language", "speech_language", "avatar_style", "font_size", "speech_rate", "high_contrast", "auto_speak"}
     updates = {k: v for k, v in kwargs.items() if k in allowed}
     if not updates:
         return
@@ -239,6 +269,48 @@ async def update_settings(user_id: int = 1, **kwargs):
         values
     )
     await db.commit()
+
+# ── Studio (Datasets & Models) ───────────────────────────
+
+async def save_dataset(name: str, data: str, user_id: int = 1):
+    db = await get_db()
+    await db.execute(
+        "INSERT OR REPLACE INTO gesture_datasets (user_id, name, data) VALUES (?, ?, ?)",
+        (user_id, name, data)
+    )
+    await db.commit()
+
+async def get_datasets(user_id: int = 1):
+    db = await get_db()
+    cursor = await db.execute("SELECT name, created_at FROM gesture_datasets WHERE user_id = ?", (user_id,))
+    rows = await cursor.fetchall()
+    return [dict(row) for row in rows]
+
+async def get_dataset(name: str, user_id: int = 1):
+    db = await get_db()
+    cursor = await db.execute("SELECT data FROM gesture_datasets WHERE user_id = ? AND name = ?", (user_id, name))
+    row = await cursor.fetchone()
+    return dict(row) if row else None
+
+async def save_model(name: str, topology: str, specs: str, weights: bytes, user_id: int = 1):
+    db = await get_db()
+    await db.execute(
+        "INSERT OR REPLACE INTO custom_models (user_id, name, model_topology, weight_specs, weight_data) VALUES (?, ?, ?, ?, ?)",
+        (user_id, name, topology, specs, weights)
+    )
+    await db.commit()
+
+async def get_models(user_id: int = 1):
+    db = await get_db()
+    cursor = await db.execute("SELECT name, created_at FROM custom_models WHERE user_id = ?", (user_id,))
+    rows = await cursor.fetchall()
+    return [dict(row) for row in rows]
+
+async def get_model(name: str, user_id: int = 1):
+    db = await get_db()
+    cursor = await db.execute("SELECT model_topology, weight_specs, weight_data FROM custom_models WHERE user_id = ? AND name = ?", (user_id, name))
+    row = await cursor.fetchone()
+    return dict(row) if row else None
 
 
 async def check_db_health():

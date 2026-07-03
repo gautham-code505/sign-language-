@@ -12,6 +12,14 @@ export class SpeechService {
         this.onResult = null;
         this.onError = null;
         this.onEnd = null;
+        this.language = 'en-US';
+    }
+
+    setLanguage(lang) {
+        this.language = lang;
+        if (this.recognition) {
+            this.recognition.lang = lang;
+        }
     }
 
     /**
@@ -27,7 +35,7 @@ export class SpeechService {
         this.recognition = new SpeechRecognition();
         this.recognition.continuous = options.continuous !== false;
         this.recognition.interimResults = options.interimResults !== false;
-        this.recognition.lang = options.lang || 'en-US';
+        this.recognition.lang = options.lang || this.language;
         this.recognition.maxAlternatives = 1;
 
         this.recognition.onresult = (event) => {
@@ -113,7 +121,7 @@ export class SpeechService {
         utterance.rate = options.rate || 1.0;
         utterance.pitch = options.pitch || 1.0;
         utterance.volume = options.volume || 1.0;
-        utterance.lang = options.lang || 'en-US';
+        utterance.lang = options.lang || this.language;
 
         // Try to find a good voice
         const voices = this.synthesis.getVoices();
