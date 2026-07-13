@@ -1,30 +1,47 @@
-# ============================================================
+# ==============================================================
 # SignalBridge AI — Backend Dependencies
-# Python 3.11 compatible, production-ready for Render
-# ============================================================
+# Python 3.11 compatible. Zero native-compilation packages.
+# ==============================================================
+#
+# DESIGN DECISIONS:
+# 1. uvicorn (NOT uvicorn[standard]) — the [standard] extras pull in:
+#      watchfiles  → requires Rust compiler → FAILS on Python 3.14
+#      httptools   → requires C compiler   → FAILS on Python 3.14
+#    Plain uvicorn works perfectly for production on Render.
+#
+# 2. All pydantic/pydantic-core versions are exact-matched so pip
+#    doesn't try to upgrade pydantic-core (which requires Rust).
+#
+# 3. No tensorflow, opencv, mediapipe — none are used by this backend.
+# ==============================================================
 
-# Core FastAPI stack — all versions verified for Python 3.11
-fastapi==0.111.1
-uvicorn[standard]==0.30.1
-starlette==0.37.2
+# Web framework (pure Python)
+fastapi==0.115.0
+starlette==0.38.6
 
-# Pydantic v2 — with pre-built binary wheel (avoids pydantic-core build)
-pydantic==2.7.4
-pydantic-settings==2.3.4
+# ASGI server — MUST be plain uvicorn, NOT uvicorn[standard]
+uvicorn==0.30.6
 
-# Async SQLite (no SQLAlchemy needed — we use raw aiosqlite)
+# Pydantic — these three must match exactly
+pydantic==2.9.2
+pydantic-core==2.23.4
+annotated-types==0.7.0
+
+# Async SQLite (pure Python)
 aiosqlite==0.20.0
 
-# HTTP form data support (required for FastAPI file uploads)
+# Multipart form data (for studio file uploads)
 python-multipart==0.0.9
 
-# ASGI server extras (included via uvicorn[standard] but explicit for clarity)
-httptools==0.6.1
-websockets==12.0
-watchfiles==0.22.0
+# Core async runtime (pure Python)
+anyio==4.6.0
+sniffio==1.3.1
 
-# Email validation (optional, used by Pydantic)
-email-validator==2.1.1
+# HTTP parsing (pure Python — h11 has no C extensions)
+h11==0.14.0
 
-# Typing extras
-anyio==4.4.0
+# CLI (uvicorn dependency — pure Python)
+click==8.1.7
+
+# Typing
+typing-extensions==4.12.2

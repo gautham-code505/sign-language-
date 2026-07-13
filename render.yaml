@@ -5,16 +5,21 @@ services:
     region: oregon
     plan: free
     rootDir: .
-    buildCommand: pip install --upgrade pip && pip install -r backend/requirements.txt
-    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    # Python version MUST be set here in render.yaml — runtime.txt is
+    # only read by Heroku-style buildpacks, not Render native Python runtime.
+    pythonVersion: "3.11.9"
+    buildCommand: "pip install --upgrade pip setuptools wheel && pip install --no-build-isolation -r backend/requirements.txt"
+    startCommand: "uvicorn backend.main:app --host 0.0.0.0 --port $PORT"
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.9
       - key: DB_PATH
         value: /tmp/signalbridge.db
       - key: ALLOWED_ORIGINS
         value: https://signalbridge-ai.vercel.app,http://localhost:5173
-      - key: PORT
-        generateValue: true
+      - key: PYTHONDONTWRITEBYTECODE
+        value: "1"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: PIP_NO_CACHE_DIR
+        value: "1"
     healthCheckPath: /api/health
     autoDeploy: true
