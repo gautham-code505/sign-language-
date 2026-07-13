@@ -16,8 +16,15 @@ export const EMERGENCY_PHRASES = [
 export const SUPPORTED_GESTURES = [
     'A','B','C','D','E','F','G','H','I','J','K','L','M',
     'N','O','P','Q','R','S','T','U','V','W','X','Y','Z',
-    'Hello', 'Thank You', 'Yes', 'No', 'Help',
-    'I Love You', 'Please', 'Sorry', 'Stop', 'OK'
+    'Hello', 'Hi', 'Good Morning', 'Good Afternoon', 'Good Evening', 'Goodbye',
+    'Yes', 'No', 'Maybe', 'Okay', 'I Understand',
+    'Thank You', 'Please', 'Sorry', 'Excuse Me', "You're Welcome",
+    'Help', 'Emergency', 'Call Doctor', 'Call Police', 'Call Family', 'Danger',
+    'Water', 'Food', 'Hungry', 'Thirsty', 'Tea', 'Coffee',
+    'Mother', 'Father', 'Brother', 'Sister', 'Family', 'Friend',
+    'Eat', 'Drink', 'Sleep', 'Walk', 'Sit', 'Stand', 'Study', 'Work',
+    'Happy', 'Sad', 'Angry', 'Excited', 'Scared', 'Tired', 'Confused',
+    'I need help.', 'I need water.', 'I am hungry.', 'Please call a doctor.', 'Please call my family.', 'Thank you for your help.', 'I am feeling sick.', 'Where is the restroom?', 'Please wait.', 'Please come here.', "I don't understand.", 'Can you repeat that?', 'Nice to meet you.', 'I am fine.'
 ];
 
 export const LANGUAGES = [
@@ -32,6 +39,7 @@ export const NAV_LINKS = [
     { path: '/hospital', label: 'Hospital' },
     { path: '/education', label: 'Education' },
     { path: '/public', label: 'Public Services' },
+    { path: '/dictionary', label: 'Dictionary' },
     { path: '/studio', label: 'Gesture Studio' },
     { path: '/emergency', label: 'Emergency' },
     { path: '/dashboard', label: 'Dashboard' },

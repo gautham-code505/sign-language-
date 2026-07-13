@@ -21,6 +21,7 @@ import GestureStudio from './pages/GestureStudio.js';
 import HospitalMode from './pages/HospitalMode.js';
 import EducationMode from './pages/EducationMode.js';
 import PublicServiceMode from './pages/PublicServiceMode.js';
+import Dictionary from './pages/Dictionary.js';
 
 import { logEmergency, getSettings } from './services/api.js';
 import { speechService } from './services/speechService.js';
@@ -186,6 +187,8 @@ function App() {
                 return React.createElement(EducationMode, {});
             case '/public':
                 return React.createElement(PublicServiceMode, {});
+            case '/dictionary':
+                return React.createElement(Dictionary, {});
             case '/settings':
                 return React.createElement(Settings, {});
             default:
