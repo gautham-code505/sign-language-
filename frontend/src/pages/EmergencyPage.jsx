@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { AlertOctagon, HeartPulse, ShieldAlert, Phone, Megaphone } from 'lucide-react';
+import API_BASE_URL from '../config';
 
 export default function EmergencyPage() {
   const [activeEmergency, setActiveEmergency] = useState(null);
@@ -12,7 +13,7 @@ export default function EmergencyPage() {
 
   const fetchEmergencies = async () => {
     try {
-      const res = await axios.get('http://127.0.0.1:8000/emergencies');
+      const res = await axios.get(`${API_BASE_URL}/emergencies`);
       setRecentEmergencies(res.data);
     } catch (e) {
       console.error(e);
@@ -32,7 +33,7 @@ export default function EmergencyPage() {
     }
 
     try {
-      await axios.post('http://127.0.0.1:8000/emergency', { phrase });
+      await axios.post(`${API_BASE_URL}/emergency`, { phrase });
       fetchEmergencies();
     } catch (e) {
       console.error("Emergency logging failed:", e);

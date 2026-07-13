@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Activity, ShieldAlert, FileText, CheckCircle } from 'lucide-react';
+import API_BASE_URL from '../config';
 
 export default function DashboardPage() {
   const [history, setHistory] = useState([]);
@@ -13,8 +14,8 @@ export default function DashboardPage() {
   const fetchData = async () => {
     try {
       const [histRes, emergRes] = await Promise.all([
-        axios.get('http://127.0.0.1:8000/history'),
-        axios.get('http://127.0.0.1:8000/emergencies')
+        axios.get(`${API_BASE_URL}/history`),
+        axios.get(`${API_BASE_URL}/emergencies`)
       ]);
       setHistory(histRes.data);
       setEmergencies(emergRes.data);

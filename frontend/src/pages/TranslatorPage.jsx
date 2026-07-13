@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import Webcam from 'react-webcam';
 import axios from 'axios';
 import { Mic, Video, Volume2, History } from 'lucide-react';
+import API_BASE_URL from '../config';
 
 export default function TranslatorPage() {
   const webcamRef = useRef(null);
@@ -16,7 +17,7 @@ export default function TranslatorPage() {
       const imageSrc = webcamRef.current.getScreenshot();
       if (imageSrc) {
         try {
-          const res = await axios.post('http://127.0.0.1:8000/predict-sign', { image: imageSrc });
+          const res = await axios.post(`${API_BASE_URL}/predict-sign`, { image: imageSrc });
           if (res.data) {
             setTranslatedText(res.data.text);
             setConfidence(res.data.confidence);
@@ -62,7 +63,7 @@ export default function TranslatorPage() {
         setIsListening(false);
         // Log to backend
         try {
-          await axios.post('http://127.0.0.1:8000/speech-to-text', { audio: text });
+          await axios.post(`${API_BASE_URL}/speech-to-text`, { audio: text });
         } catch(e) {}
       };
       recognition.onerror = () => {
