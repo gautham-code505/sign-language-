@@ -1,5 +1,30 @@
-fastapi==0.115.0
-uvicorn[standard]==0.30.0
-pydantic==2.9.0
+# ============================================================
+# SignalBridge AI — Backend Dependencies
+# Python 3.11 compatible, production-ready for Render
+# ============================================================
+
+# Core FastAPI stack — all versions verified for Python 3.11
+fastapi==0.111.1
+uvicorn[standard]==0.30.1
+starlette==0.37.2
+
+# Pydantic v2 — with pre-built binary wheel (avoids pydantic-core build)
+pydantic==2.7.4
+pydantic-settings==2.3.4
+
+# Async SQLite (no SQLAlchemy needed — we use raw aiosqlite)
 aiosqlite==0.20.0
+
+# HTTP form data support (required for FastAPI file uploads)
 python-multipart==0.0.9
+
+# ASGI server extras (included via uvicorn[standard] but explicit for clarity)
+httptools==0.6.1
+websockets==12.0
+watchfiles==0.22.0
+
+# Email validation (optional, used by Pydantic)
+email-validator==2.1.1
+
+# Typing extras
+anyio==4.4.0

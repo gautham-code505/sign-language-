@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: signalbridge-ai-backend
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: .
+    buildCommand: pip install --upgrade pip && pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DB_PATH
+        value: /tmp/signalbridge.db
+      - key: ALLOWED_ORIGINS
+        value: https://signalbridge-ai.vercel.app,http://localhost:5173
+      - key: PORT
+        generateValue: true
+    healthCheckPath: /api/health
+    autoDeploy: true

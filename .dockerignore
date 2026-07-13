@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Database (ephemeral on Render - use /tmp)
+*.db
+*.db-shm
+*.db-wal
+
+# Trained models (large binary files)
+backend/trained_models/
+*.h5
+*.keras
+*.pkl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Test files
+test_*.py
+test_*.js
+*.spec.js
+screenshot.png
+tracer.py
+static_tracer.py

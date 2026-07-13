@@ -9,17 +9,29 @@ import os
 import asyncio
 from datetime import datetime
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "signalbridge.db")
+# ── Database Path ────────────────────────────────────────
+# On Render the filesystem is ephemeral; /tmp is always writable.
+# Set DB_PATH env variable on Render to "/tmp/signalbridge.db"
+# For local dev, it defaults to the project root.
+_default_db = os.path.join(os.path.dirname(os.path.dirname(__file__)), "signalbridge.db")
+DB_PATH = os.environ.get("DB_PATH", _default_db)
 
 # ── Connection Pool ──────────────────────────────────────
 _db_connection = None
-_db_lock = asyncio.Lock()
+_db_lock: asyncio.Lock | None = None
+
+
+def _get_lock() -> asyncio.Lock:
+    global _db_lock
+    if _db_lock is None:
+        _db_lock = asyncio.Lock()
+    return _db_lock
 
 
 async def get_db():
     """Get a persistent async database connection (singleton)."""
     global _db_connection
-    async with _db_lock:
+    async with _get_lock():
         if _db_connection is None:
             _db_connection = await aiosqlite.connect(DB_PATH)
             _db_connection.row_factory = aiosqlite.Row
@@ -31,7 +43,7 @@ async def get_db():
 async def close_db():
     """Close the persistent database connection (call on shutdown)."""
     global _db_connection
-    async with _db_lock:
+    async with _get_lock():
         if _db_connection is not None:
             await _db_connection.close()
             _db_connection = None
