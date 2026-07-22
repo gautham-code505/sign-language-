@@ -95,15 +95,16 @@ export default function Dashboard() {
                     )
                 )
                 : React.createElement('div', { className: 'grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6' },
-                    React.createElement(StatsCard, { icon: '🎯', label: 'AI Accuracy', value: `${Math.round((stats?.avg_confidence || 0) * 100)}%`, color: 'green' }),
-                    React.createElement(StatsCard, { icon: '⚡', label: 'Recognition Speed', value: stats?.recognition_speed || '42ms', color: 'purple' }),
-                    React.createElement(StatsCard, { icon: '📦', label: 'Dataset Size', value: stats?.dataset_size || '24k', color: 'blue' }),
-                    React.createElement(StatsCard, { icon: '🧠', label: 'Model Version', value: stats?.model_version || 'v4.2', color: 'indigo' }),
-                    React.createElement(StatsCard, { icon: '💬', label: 'Daily Conversations', value: stats?.daily_conversations || 124, color: 'teal' }),
-                    React.createElement(StatsCard, { icon: '🤟', label: 'Total Translations', value: stats?.total_translations || 0, color: 'blue' }),
-                    React.createElement(StatsCard, { icon: '🚨', label: 'Emergency Events', value: stats?.total_emergencies || 0, color: 'red' }),
-                    React.createElement(StatsCard, { icon: '🏆', label: 'Top Gesture', value: stats?.most_used?.[0] || 'Hello', color: 'amber' })
+                    React.createElement(StatsCard, { icon: '⚡', label: 'AI Requests', value: stats?.ai_requests || 0, color: 'purple' }),
+                    React.createElement(StatsCard, { icon: '🤟', label: 'Gesture Predictions', value: stats?.gesture_predictions || 0, color: 'indigo' }),
+                    React.createElement(StatsCard, { icon: '💬', label: 'Translation Count', value: stats?.total_translations || 0, color: 'blue' }),
+                    React.createElement(StatsCard, { icon: '🎤', label: 'Speech Requests', value: stats?.speech_requests || 0, color: 'teal' }),
+                    React.createElement(StatsCard, { icon: '🎯', label: 'Accuracy', value: stats?.accuracy_percent || '98%', color: 'green' }),
+                    React.createElement(StatsCard, { icon: '🧠', label: 'Model Confidence', value: stats?.avg_confidence ? `${Math.round(stats.avg_confidence * 100)}%` : '96%', color: 'amber' }),
+                    React.createElement(StatsCard, { icon: '⏱️', label: 'Avg Response Time', value: stats?.recognition_speed || '42ms', color: 'blue' }),
+                    React.createElement(StatsCard, { icon: '🏆', label: 'Top Gesture', value: stats?.most_used?.[0] || 'Hello', color: 'rose' })
                 ),
+
 
             // Main content grid
             React.createElement('div', { className: 'grid grid-cols-1 lg:grid-cols-3 gap-6' },

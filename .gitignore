@@ -44,7 +44,8 @@ Thumbs.db
 .env.*
 
 # Database
-signalbridge.db
+signalbridge.db*
+
 
 # Nested project / virtual envs
 new/

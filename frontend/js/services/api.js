@@ -106,3 +106,54 @@ export async function saveModel(modelData) {
         body: JSON.stringify(modelData),
     });
 }
+
+// ── AI Gateway ──────────────────────────────────────────
+
+export async function chatWithAI(messages, systemPrompt = null, language = 'en') {
+    return request('/chat', {
+        method: 'POST',
+        body: JSON.stringify({
+            messages,
+            system_prompt: systemPrompt,
+            language,
+        }),
+    });
+}
+
+export async function translateText(text, targetLanguage = 'en') {
+    return request('/translate', {
+        method: 'POST',
+        body: JSON.stringify({ text, target_language: targetLanguage }),
+    });
+}
+
+export async function getAvatarSequence(text) {
+    return request('/avatar', {
+        method: 'POST',
+        body: JSON.stringify({ text }),
+    });
+}
+
+export async function explainGesture(gesture) {
+    return request('/explain', {
+        method: 'POST',
+        body: JSON.stringify({ gesture }),
+    });
+}
+
+export async function restructureGestures(gestures, language = 'en', context = 'medical') {
+    return request('/ai/restructure', {
+        method: 'POST',
+        body: JSON.stringify({
+            gestures,
+            language,
+            context,
+        }),
+    });
+}
+
+export async function getAIProviders() {
+    return request('/ai/providers');
+}
+
+

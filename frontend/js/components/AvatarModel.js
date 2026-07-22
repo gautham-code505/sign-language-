@@ -75,38 +75,38 @@ export default function AvatarModel({ timelineState }) {
         rig.neck.rotation.y = Math.sin(t * 0.5) * 0.1;
         rig.neck.rotation.x = Math.sin(t * 0.7) * 0.05;
 
-        // 2. Apply timeline state if active
+        // 2. Apply timeline state if active with refresh-rate independent dampening
+        const alpha = 1 - Math.exp(-12 * delta);
+        const restAlpha = 1 - Math.exp(-6 * delta);
+
         if (timelineState && timelineState.isActive) {
-            // SLERP towards target rotations based on current timeline frame
             const tl = timelineState;
             
-            // Example mapping: left arm rotation
             if (tl.lArmRot) {
-                rig.lArm.quaternion.slerp(tl.lArmRot, 0.1);
+                rig.lArm.quaternion.slerp(tl.lArmRot, alpha);
             }
             if (tl.lForearmRot) {
-                rig.lForearm.quaternion.slerp(tl.lForearmRot, 0.1);
+                rig.lForearm.quaternion.slerp(tl.lForearmRot, alpha);
             }
-            // Right arm
             if (tl.rArmRot) {
-                rig.rArm.quaternion.slerp(tl.rArmRot, 0.1);
+                rig.rArm.quaternion.slerp(tl.rArmRot, alpha);
             }
             if (tl.rForearmRot) {
-                rig.rForearm.quaternion.slerp(tl.rForearmRot, 0.1);
+                rig.rForearm.quaternion.slerp(tl.rForearmRot, alpha);
             }
         } else {
             // Return to neutral idle pose
             const neutralQ = new THREE.Quaternion().identity();
-            // Let arms rest slightly outward
             const lArmRest = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0.2));
             const rArmRest = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -0.2));
             
-            rig.lArm.quaternion.slerp(lArmRest, 0.05);
-            rig.lForearm.quaternion.slerp(neutralQ, 0.05);
-            rig.rArm.quaternion.slerp(rArmRest, 0.05);
-            rig.rForearm.quaternion.slerp(neutralQ, 0.05);
+            rig.lArm.quaternion.slerp(lArmRest, restAlpha);
+            rig.lForearm.quaternion.slerp(neutralQ, restAlpha);
+            rig.rArm.quaternion.slerp(rArmRest, restAlpha);
+            rig.rForearm.quaternion.slerp(neutralQ, restAlpha);
         }
     });
+
 
     return React.createElement('group', { ref: group },
         // Render geometry attached to our virtual rig
